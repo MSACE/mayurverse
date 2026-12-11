@@ -1,0 +1,39 @@
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #183e39;
+  background: #f6f8ee;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 280px; }
+
+.profile {
+  width: min(100% - 3rem, 960px);
+  margin: 0 auto;
+  padding: clamp(4rem, 15vh, 9rem) 0;
+}
+
+.site-name {
+  margin: 0 0 3rem;
+  color: #38766a;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.role {
+  margin: 1.25rem 0;
+  font-size: clamp(1.2rem, 3vw, 1.75rem);
+}
+
+.education { color: #52635d; line-height: 1.8; }
