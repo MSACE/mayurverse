@@ -15,6 +15,7 @@ export function Profile() {
       <nav aria-label="Portfolio sections">
         <a href="#about">About</a>
         <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
       </nav>
       <section id="about">
@@ -31,6 +32,25 @@ export function Profile() {
             <p>{e.details}</p>
           </div>
         ))}
+      </section>
+      <section id="projects">
+        <h2>Projects</h2>
+        <div className="cards">
+          {profile.projects.map((p) => (
+            <article className="card" key={p.id}>
+              <h3>{p.title}</h3>
+              <p>{p.summary}</p>
+              <div className="tags">
+                {p.tags.map((t) => (
+                  <span key={t}>{t}</span>
+                ))}
+              </div>
+              <a href={p.source} target="_blank" rel="noopener noreferrer">
+                GitHub repository
+              </a>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section id="contact">

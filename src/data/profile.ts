@@ -36,4 +36,180 @@ export const profile = {
       url: "https://www.linkedin.com/in/mayur-saini007/",
     },
   ],
+  projects: [
+    {
+      id: "voiflow",
+      title: "VoiFlow",
+      category: "Voice AI & telecom",
+      status: "",
+      summary:
+        "A real-time conversational voice assistant and IVR engine with streaming speech, spoken intents and keypad input.",
+      tags: ["Python", "FastAPI", "WebSockets", "Whisper STT", "React", "Vite"],
+      problem:
+        "Make voice interactions responsive without waiting for an entire generated response.",
+      approach: [
+        "Stream 16 kHz PCM audio bidirectionally over WebSockets.",
+        "Parse LLM output at sentence boundaries and send completed clauses to neural text-to-speech.",
+        "Capture audio with AudioWorklet and use energy-based voice activity detection; support DTMF and spoken intents.",
+      ],
+      outcome:
+        "Streaming voice conversations with speech recognition, sentence-level audio responses and keypad input.",
+      source: "https://github.com/MSACE/VoiFlow",
+    },
+    {
+      id: "fluxsentry",
+      title: "FluxSentry",
+      category: "Observability & anomaly detection",
+      status: "",
+      summary:
+        "A real-time telemetry engine combining statistical and machine-learning detectors with a live observability dashboard.",
+      tags: [
+        "Python",
+        "FastAPI",
+        "WebSockets",
+        "DuckDB",
+        "scikit-learn",
+        "Prometheus",
+      ],
+      problem:
+        "Identify sudden spikes and gradual changes in streaming metrics while retaining incident history.",
+      approach: [
+        "Ingest simulated service telemetry or public market streams into bounded sliding windows.",
+        "Combine MAD Z-score, IQR, EWMA and Isolation Forest signals through weighted voting.",
+        "Persist incident records in DuckDB and stream updates to a Canvas dashboard.",
+      ],
+      outcome:
+        "Four complementary detection methods, configurable thresholds and incident history in one observability workflow.",
+      source: "https://github.com/MSACE/fluxsentry",
+    },
+    {
+      id: "mayuronos",
+      title: "MayuronOS",
+      category: "Generative AI & adaptive learning",
+      status: "",
+      summary:
+        "An AI-powered learning application exploring generated interfaces, an AI study partner and a 3D knowledge graph.",
+      tags: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Vercel AI SDK",
+        "Supabase",
+        "Three.js",
+      ],
+      problem:
+        "Adapt learning experiences to the learner’s progress and interaction patterns.",
+      approach: [
+        "Generate interactive learning components such as quizzes and flashcards with an AI SDK.",
+        "Use behavioral signals to inform interface adaptation and a simulated study partner.",
+        "Combine Supabase data storage with a Three.js knowledge-graph interface.",
+      ],
+      outcome:
+        "An exploration of adaptive learning through generative interfaces, a study companion and a visual knowledge graph.",
+      source: "https://github.com/MSACE/MayuronOS",
+    },
+    {
+      id: "hookbox",
+      title: "HookBox",
+      category: "Developer tools & backend systems",
+      status: "",
+      summary:
+        "A self-hosted webhook capture, payload inspection and replay studio for testing local integrations.",
+      tags: [
+        "Java 21",
+        "Spring Boot",
+        "PostgreSQL",
+        "Spring Data JPA",
+        "WebClient",
+        "JUnit 5",
+      ],
+      problem:
+        "Inspect and replay third-party webhook events when developing local services.",
+      approach: [
+        "Capture source-specific webhook payloads and preserve raw headers, including signature headers.",
+        "Store events and delivery details with Spring Data JPA and PostgreSQL or H2.",
+        "Replay captured payloads with Spring WebClient and inspect events in an embedded studio.",
+      ],
+      outcome:
+        "A single workspace for capturing webhook events, inspecting payloads and replaying requests to local services.",
+      source: "https://github.com/MSACE/hookbox",
+    },
+    {
+      id: "resquegrid",
+      title: "ResqueGrid",
+      category: "Geospatial & distributed systems",
+      status: "",
+      summary:
+        "An emergency-response backend for incident tracking, rescue-unit matching and real-time dispatch updates.",
+      tags: [
+        "Java 21",
+        "Spring Boot",
+        "PostGIS",
+        "RabbitMQ",
+        "Redis",
+        "WebSockets",
+      ],
+      problem:
+        "Coordinate incidents and nearby rescue units while handling asynchronous workloads.",
+      approach: [
+        "Use Java virtual threads and RabbitMQ for asynchronous processing.",
+        "Expose REST APIs and WebSocket/STOMP channels for location tracking, incident transitions and alerts.",
+        "Combine geospatial queries with caching for rescue-unit matching.",
+      ],
+      outcome:
+        "Geospatial rescue-unit matching with live incident updates and asynchronous dispatch workflows.",
+      source: "https://github.com/MSACE/resquegrid",
+    },
+    {
+      id: "carvio",
+      title: "CarVio",
+      category: "Geospatial mobility",
+      status: "",
+      summary:
+        "A carpooling platform for commute coordination, route matching and real-time communication.",
+      tags: [
+        "Java 21",
+        "Spring Boot",
+        "PostGIS",
+        "Redis",
+        "TypeScript",
+        "React",
+      ],
+      problem: "Connect riders and drivers along compatible travel corridors.",
+      approach: [
+        "Match routes through PostGIS spatial queries.",
+        "Combine JWT-based access control with live messaging.",
+        "Package services with Docker and Docker Compose.",
+      ],
+      outcome:
+        "Route-based carpool matching with secure access and real-time communication.",
+      source: "https://github.com/MSACE/CarVio",
+      demo: "https://car-vio.vercel.app/",
+    },
+    {
+      id: "telecom",
+      title: "Telecom Analytics Pipeline",
+      category: "Data engineering",
+      status: "",
+      summary:
+        "A scheduled ETL project that turns generated telecom call records into analytics and charts.",
+      tags: [
+        "Python",
+        "Kestra",
+        "PostgreSQL",
+        "Docker",
+        "Pandas",
+        "Matplotlib",
+      ],
+      problem: "Automate a repeatable workflow for telecom customer analytics.",
+      approach: [
+        "Orchestrate customer ingestion and synthetic call-record generation with Kestra.",
+        "Process data in Python and store analytical data in PostgreSQL.",
+        "Produce revenue, call-type, customer and hourly-volume charts.",
+      ],
+      outcome:
+        "Scheduled processing of synthetic call records into revenue, call-type, customer and hourly-volume charts.",
+      source: "https://github.com/MSACE/-telecom-analytics-pipeline",
+    },
+  ],
 };
