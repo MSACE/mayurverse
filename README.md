@@ -1,15 +1,8 @@
 # MAYURVERSE
 
-My personal portfolio.
+Mayur Saini’s personal portfolio.
 
-## Stack
-
-- React
-- TypeScript
-- Vite
-- CSS
-
-## Run locally
+## Run
 
 ```sh
 npm ci
@@ -20,10 +13,4 @@ npm run dev
 
 ```sh
 npm run build
-```
-
-## Preview the build
-
-```sh
-npm run preview
 ```
