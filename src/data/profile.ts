@@ -6,6 +6,94 @@ export const profile = {
   location: null,
   opportunities:
     "Software Engineering and Backend Development internships, with a focus on Java/Spring Boot and Python/FastAPI; also interested in Applied AI and Voice AI development. Seeking graduate software engineering opportunities aligned with my expected May 2027 graduation.",
+  resume: {
+    url: "/Mayur_Saini_Resume.pdf",
+    label: "View resume (PDF)",
+  },
+  skills: [
+    {
+      category: "Languages & frontend",
+      items: [
+        "Java 8 / 17 / 21",
+        "Python",
+        "SQL",
+        "JavaScript",
+        "HTML5 / CSS3",
+        "React",
+        "Vite",
+      ],
+    },
+    {
+      category: "Backend & APIs",
+      items: [
+        "Spring Boot",
+        "FastAPI",
+        "REST APIs",
+        "Microservices",
+        "WebSockets / STOMP",
+        "Spring Data JPA",
+        "Hibernate",
+      ],
+    },
+    {
+      category: "Data & messaging",
+      items: [
+        "PostgreSQL",
+        "MySQL",
+        "PostGIS",
+        "Redis",
+        "RabbitMQ",
+        "Asynchronous event queues",
+      ],
+    },
+    {
+      category: "AI, voice & telecom",
+      items: [
+        "Whisper STT",
+        "Neural TTS",
+        "LLM token streaming",
+        "Voice activity detection",
+        "Web Audio API",
+      ],
+    },
+    {
+      category: "DevOps & testing",
+      items: [
+        "Docker",
+        "Git / GitHub",
+        "Linux",
+        "Maven",
+        "JUnit 5",
+        "Mockito",
+        "Postman",
+      ],
+    },
+    {
+      category: "Business & collaboration",
+      items: [
+        "Requirement analysis",
+        "Stakeholder communication",
+        "Technical demos",
+        "Cross-functional collaboration",
+        "Problem solving",
+      ],
+    },
+  ],
+  experience: [
+    {
+      role: "Java Developer Intern (Trainee)",
+      organization: "Aurionpro Solutions Ltd. · Jaipur, Rajasthan",
+      dates: "11 May 2026 – 6 July 2026",
+      highlights: [
+        "Worked in Java technologies on the Jan Aadhaar Project at the Department of Information Technology & Communication, Jaipur, an Aurionpro client.",
+        "Developed Java 21 and Spring Boot REST microservices for state data center applications.",
+        "Built PostgreSQL data-access layers with Spring Data JPA and Hibernate; optimized SQL queries and indexes.",
+        "Integrated government REST services with request validation and centralized exception handling.",
+        "Implemented JWT authentication and role-based access control with Spring Security.",
+        "Improved API performance and developed automated tests with JUnit 5 and Mockito.",
+      ],
+    },
+  ],
   education: [
     {
       qualification: "B.Tech in Computer Science and Engineering",
@@ -20,6 +108,22 @@ export const profile = {
       dates: "Class XII: 2023 · Class X: 2021",
       details:
         "Class XII (ISC): 87.8%, completed in 2023. Class X (ICSE): 88.18%, completed in 2021.",
+    },
+    {
+      qualification: "IBM AI Developer Professional Certificate",
+      institution: "IBM · Coursera",
+      dates: "18 June 2025",
+      details:
+        "Ten-course professional certificate covering software engineering, Python, Flask, web development and generative AI.",
+      url: "https://coursera.org/verify/professional-cert/U0TA53V143FS",
+    },
+    {
+      qualification: "Machine Learning Specialization",
+      institution: "DeepLearning.AI · In collaboration with Stanford Online",
+      dates: "14 May 2026",
+      details:
+        "Three courses: supervised learning; advanced learning algorithms; unsupervised learning, recommenders and reinforcement learning.",
+      url: "https://learn.deeplearning.ai/certificates/ae5774a1-bfdd-4ca7-b5a8-f4be04433756",
     },
   ],
   contacts: [

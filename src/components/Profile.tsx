@@ -16,6 +16,8 @@ export function Profile() {
         <a href="#about">About</a>
         <a href="#education">Education</a>
         <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
       </nav>
       <section id="about">
@@ -30,6 +32,11 @@ export function Profile() {
             <p>{e.institution}</p>
             <p>{e.dates}</p>
             <p>{e.details}</p>
+            {e.url && (
+              <a href={e.url} target="_blank" rel="noopener noreferrer">
+                View certificate
+              </a>
+            )}
           </div>
         ))}
       </section>
@@ -52,7 +59,42 @@ export function Profile() {
           ))}
         </div>
       </section>
-
+      <section id="experience">
+        <h2>Experience</h2>
+        {profile.experience.map((e) => (
+          <article className="card" key={e.organization}>
+            <h3>{e.role}</h3>
+            <p>
+              {e.organization} · {e.dates}
+            </p>
+            <ul>
+              {e.highlights.map((h) => (
+                <li key={h}>{h}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </section>
+      <section id="skills">
+        <h2>Skills</h2>
+        {profile.skills.map((g) => (
+          <div key={g.category}>
+            <h3>{g.category}</h3>
+            <div className="tags">
+              {g.items.map((s) => (
+                <span key={s}>{s}</span>
+              ))}
+            </div>
+          </div>
+        ))}
+        <a
+          href={import.meta.env.BASE_URL + "Mayur_Saini_Resume.pdf"}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View resume (PDF)
+        </a>
+      </section>
       <section id="contact">
         <h2>Contact</h2>
         <p>{profile.opportunities}</p>
