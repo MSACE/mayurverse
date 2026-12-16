@@ -1,0 +1,30 @@
+import { Canvas } from "@react-three/fiber";
+import City from "./City";
+import Landscape from "./Landscape";
+import type { Zone } from "../data/zones";
+
+export default function Scene({
+  active,
+  onSelect,
+  onFailure,
+}: {
+  active: boolean;
+  onSelect: (zone: Zone) => void;
+  onFailure: () => void;
+}) {
+  return (
+    <Canvas
+      frameloop={active ? "always" : "demand"}
+      shadows
+      dpr={[1, 1.5]}
+      camera={{ position: [22, 26, 45], fov: 48 }}
+      fallback={<p>Open the portfolio view to read about my work.</p>}
+    >
+      <color attach="background" args={["#b9e9f5"]} />
+      <ambientLight intensity={0.7} />
+      <directionalLight position={[15, 35, 20]} intensity={1.8} castShadow />
+      <Landscape night={false} reducedMotion={false} />
+      <City night={false} onSelect={onSelect} />
+    </Canvas>
+  );
+}
