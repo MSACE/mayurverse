@@ -2,15 +2,23 @@ import { Canvas } from "@react-three/fiber";
 import City from "./City";
 import Landscape from "./Landscape";
 import type { Zone } from "../data/zones";
+import type { DriveInput, VehicleController } from "../vehicle/controller";
+import { SimpleCar } from "./SimpleCar";
 
 export default function Scene({
   active,
   onSelect,
   onFailure,
+  input,
+  controller,
+  onMove,
 }: {
   active: boolean;
   onSelect: (zone: Zone) => void;
   onFailure: () => void;
+  input: React.RefObject<DriveInput>;
+  controller: VehicleController;
+  onMove: (x: number, z: number, speed: number) => void;
 }) {
   return (
     <Canvas
@@ -25,6 +33,7 @@ export default function Scene({
       <directionalLight position={[15, 35, 20]} intensity={1.8} castShadow />
       <Landscape night={false} reducedMotion={false} />
       <City night={false} onSelect={onSelect} />
+      <SimpleCar active={active} input={input} />
     </Canvas>
   );
 }
