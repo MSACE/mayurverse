@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "tsc src/vehicle/physics.ts --outDir .test-build --module ESNext --target ES2022 --moduleResolution Bundler --skipLibCheck --esModuleInterop && node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@dimforge/rapier3d": "^0.21.0",

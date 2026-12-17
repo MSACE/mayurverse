@@ -3,7 +3,9 @@ import City from "./City";
 import Landscape from "./Landscape";
 import type { Zone } from "../data/zones";
 import type { DriveInput, VehicleController } from "../vehicle/controller";
-import { SimpleCar } from "./SimpleCar";
+
+import { SUV } from "../vehicle/SUV";
+import { DrivingCourse } from "./DrivingCourse";
 
 export default function Scene({
   active,
@@ -33,7 +35,15 @@ export default function Scene({
       <directionalLight position={[15, 35, 20]} intensity={1.8} castShadow />
       <Landscape night={false} reducedMotion={false} />
       <City night={false} onSelect={onSelect} />
-      <SimpleCar active={active} input={input} />
+      <DrivingCourse />
+      <SUV
+        active={active}
+        controller={controller}
+        input={input}
+        reducedMotion={false}
+        onMove={onMove}
+        onFailure={onFailure}
+      />
     </Canvas>
   );
 }

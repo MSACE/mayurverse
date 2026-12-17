@@ -116,6 +116,14 @@ export default function App() {
         <button onClick={() => setPaused((v) => !v)}>
           {paused ? "Resume" : "Pause"}
         </button>
+        <button
+          onClick={() => {
+            clear();
+            controller.reset(7, 17);
+          }}
+        >
+          Reset car
+        </button>
       </div>
       <div id="content">
         {mode === "portfolio" ? (
