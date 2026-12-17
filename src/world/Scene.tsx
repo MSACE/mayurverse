@@ -6,6 +6,7 @@ import type { DriveInput, VehicleController } from "../vehicle/controller";
 
 import { SUV } from "../vehicle/SUV";
 import { DrivingCourse } from "./DrivingCourse";
+import { ProjectExhibits } from "./ProjectExhibits";
 
 export default function Scene({
   active,
@@ -14,6 +15,7 @@ export default function Scene({
   input,
   controller,
   onMove,
+  onProject,
 }: {
   active: boolean;
   onSelect: (zone: Zone) => void;
@@ -21,6 +23,7 @@ export default function Scene({
   input: React.RefObject<DriveInput>;
   controller: VehicleController;
   onMove: (x: number, z: number, speed: number) => void;
+  onProject: (id: string) => void;
 }) {
   return (
     <Canvas
@@ -44,6 +47,7 @@ export default function Scene({
         onMove={onMove}
         onFailure={onFailure}
       />
+      <ProjectExhibits onSelect={onProject} />
     </Canvas>
   );
 }

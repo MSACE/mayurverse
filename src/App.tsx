@@ -10,6 +10,7 @@ import { Profile } from "./components/Profile";
 import { SceneBoundary } from "./components/SceneBoundary";
 import { zones, type Zone } from "./data/zones";
 import { createController, type DriveInput } from "./vehicle/controller";
+import { ZoneDialog } from "./components/ZoneDialog";
 
 const Scene = lazy(() => import("./world/Scene"));
 export default function App() {
@@ -17,8 +18,9 @@ export default function App() {
   const [paused, setPaused] = useState(false);
   const [hidden, setHidden] = useState(document.hidden);
   const [failed, setFailed] = useState(false);
-
-  const active = mode === "world" && !paused && !hidden;
+  const [selected, setSelected] = useState<Zone | null>(null);
+  const [projectId, setProjectId] = useState<string | undefined>();
+  const active = mode === "world" && !paused && !hidden && !selected;
   const controller = useRef(createController()).current;
   const input = useRef<DriveInput>({ throttle: 0, steer: 0, brake: false });
   const keys = useRef(new Set<string>());
@@ -95,10 +97,9 @@ export default function App() {
   }, []);
 
   const select = (zone: Zone) => {
-    setMode("portfolio");
-    requestAnimationFrame(() =>
-      document.getElementById(zone.id)?.scrollIntoView(),
-    );
+    clear();
+    setProjectId(undefined);
+    setSelected(zone);
   };
   return (
     <main>
@@ -140,6 +141,10 @@ export default function App() {
                     input={input}
                     controller={controller}
                     onMove={move}
+                    onProject={(id) => {
+                      select(zones[3]);
+                      setProjectId(id);
+                    }}
                   />
                 </Suspense>
               </SceneBoundary>
@@ -147,6 +152,40 @@ export default function App() {
             <p className="driving-help">
               WASD / arrows to drive · Space to brake
             </p>
+            <nav className="travel" aria-label="Quick travel">
+              {zones.map((zone) => (
+                <button
+                  key={zone.id}
+                  onClick={() => {
+                    clear();
+                    controller.reset(
+                      zone.id === "welcome" ? 7 : zone.x,
+                      zone.z + 6,
+                    );
+                  }}
+                >
+                  {zone.short}
+                </button>
+              ))}
+            </nav>
+            {selected && (
+              <ZoneDialog
+                zone={selected}
+                projectId={projectId}
+                onClose={() => setSelected(null)}
+                onPortfolio={() => {
+                  setSelected(null);
+                  setMode("portfolio");
+                  requestAnimationFrame(() =>
+                    document.getElementById(selected.id)?.scrollIntoView(),
+                  );
+                }}
+                onRamps={() => {
+                  setSelected(null);
+                  controller.reset(0, -23);
+                }}
+              />
+            )}
           </>
         )}
       </div>
