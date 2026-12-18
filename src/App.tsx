@@ -11,10 +11,15 @@ import { SceneBoundary } from "./components/SceneBoundary";
 import { zones, type Zone } from "./data/zones";
 import { createController, type DriveInput } from "./vehicle/controller";
 import { ZoneDialog } from "./components/ZoneDialog";
+import { DriveStick } from "./components/DriveStick";
 
 const Scene = lazy(() => import("./world/Scene"));
 export default function App() {
-  const [mode, setMode] = useState<"portfolio" | "world">(() => "portfolio");
+  const [mode, setMode] = useState<"portfolio" | "world">(() =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "portfolio"
+      : "world",
+  );
   const [paused, setPaused] = useState(false);
   const [hidden, setHidden] = useState(document.hidden);
   const [failed, setFailed] = useState(false);
@@ -186,6 +191,33 @@ export default function App() {
                 }}
               />
             )}
+            <div className="mobile-drive">
+              <DriveStick
+                disabled={!active || !controller.state.ready}
+                onChange={(throttle, steer) => {
+                  analog.current = { throttle, steer };
+                  sync();
+                }}
+              />
+              <button
+                onPointerDown={(e) => {
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                  keys.current.add("Space");
+                  sync();
+                }}
+                onPointerUp={() => {
+                  keys.current.delete("Space");
+                  sync();
+                }}
+                onPointerCancel={clear}
+                onLostPointerCapture={() => {
+                  keys.current.delete("Space");
+                  sync();
+                }}
+              >
+                Brake
+              </button>
+            </div>
           </>
         )}
       </div>
