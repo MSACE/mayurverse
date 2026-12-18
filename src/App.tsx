@@ -12,7 +12,8 @@ import { zones, type Zone } from "./data/zones";
 import { createController, type DriveInput } from "./vehicle/controller";
 import { ZoneDialog } from "./components/ZoneDialog";
 import { DriveStick } from "./components/DriveStick";
-
+import { useSprint } from "./game/useSprint";
+import { collect } from "./game/exploration";
 const Scene = lazy(() => import("./world/Scene"));
 export default function App() {
   const [mode, setMode] = useState<"portfolio" | "world">(() =>
@@ -100,7 +101,18 @@ export default function App() {
     setFailed(true);
     setMode("portfolio");
   }, []);
-
+  const { sprint, best, start, cancel } = useSprint(
+    controller,
+    active && controller.state.ready,
+  );
+  const [found, setFound] = useState<string[]>([]);
+  useEffect(() => {
+    if (active && controller.state.ready)
+      setFound((prev) => {
+        const next = collect(prev, position.x, position.z);
+        return next.length === prev.length ? prev : next;
+      });
+  }, [position, active, controller]);
   const select = (zone: Zone) => {
     clear();
     setProjectId(undefined);
@@ -125,6 +137,7 @@ export default function App() {
         <button
           onClick={() => {
             clear();
+            cancel("Run cancelled by reset.");
             controller.reset(7, 17);
           }}
         >
@@ -150,6 +163,8 @@ export default function App() {
                       select(zones[3]);
                       setProjectId(id);
                     }}
+                    sprint={sprint}
+                    found={found}
                   />
                 </Suspense>
               </SceneBoundary>
@@ -163,6 +178,7 @@ export default function App() {
                   key={zone.id}
                   onClick={() => {
                     clear();
+                    cancel("Run cancelled by quick travel.");
                     controller.reset(
                       zone.id === "welcome" ? 7 : zone.x,
                       zone.z + 6,
@@ -187,6 +203,7 @@ export default function App() {
                 }}
                 onRamps={() => {
                   setSelected(null);
+                  cancel("Run cancelled by travel.");
                   controller.reset(0, -23);
                 }}
               />
@@ -218,6 +235,33 @@ export default function App() {
                 Brake
               </button>
             </div>
+            <aside className="challenge">
+              <strong>Skyline sprint</strong>
+              <p>
+                {sprint.status === "running"
+                  ? sprint.next +
+                    "/4 gates · " +
+                    sprint.seconds.toFixed(1) +
+                    "s"
+                  : sprint.status === "finished"
+                    ? "Finished in " + sprint.seconds.toFixed(1) + "s"
+                    : "Drive through four gates in order."}
+              </p>
+              <button
+                disabled={!controller.state.ready}
+                onClick={() => {
+                  clear();
+                  setPaused(false);
+                  start();
+                }}
+              >
+                Start sprint
+              </button>
+              <p>
+                Best: {best === null ? "—" : best.toFixed(1) + "s"} ·
+                Discoveries: {found.length}/5
+              </p>
+            </aside>
           </>
         )}
       </div>

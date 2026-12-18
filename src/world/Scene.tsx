@@ -7,7 +7,9 @@ import type { DriveInput, VehicleController } from "../vehicle/controller";
 import { SUV } from "../vehicle/SUV";
 import { DrivingCourse } from "./DrivingCourse";
 import { ProjectExhibits } from "./ProjectExhibits";
-
+import { SprintGates } from "./SprintGates";
+import { Discoveries } from "./Discoveries";
+import type { Sprint } from "../game/sprint";
 export default function Scene({
   active,
   onSelect,
@@ -16,6 +18,8 @@ export default function Scene({
   controller,
   onMove,
   onProject,
+  sprint,
+  found,
 }: {
   active: boolean;
   onSelect: (zone: Zone) => void;
@@ -24,6 +28,8 @@ export default function Scene({
   controller: VehicleController;
   onMove: (x: number, z: number, speed: number) => void;
   onProject: (id: string) => void;
+  sprint: Sprint;
+  found: string[];
 }) {
   return (
     <Canvas
@@ -48,6 +54,8 @@ export default function Scene({
         onFailure={onFailure}
       />
       <ProjectExhibits onSelect={onProject} />
+      <SprintGates sprint={sprint} />
+      <Discoveries found={found} />
     </Canvas>
   );
 }
