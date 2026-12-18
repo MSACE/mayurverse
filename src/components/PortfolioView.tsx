@@ -1,6 +1,6 @@
-import { portfolio } from "../data/portfolio";
-import { zones } from "../data/zones";
-import { PortfolioContent } from "./PortfolioContent";
+import { portfolio } from '../data/portfolio';
+import { zones } from '../data/zones';
+import { PortfolioContent } from './PortfolioContent';
 export function PortfolioView({
   failed,
   onExplore,
@@ -16,13 +16,12 @@ export function PortfolioView({
         <div>
           <div className="eyebrow">MAYURVERSE / PERSONAL PORTFOLIO</div>
           <h1>
-            {portfolio.name ?? "The journey,"}
+            {portfolio.name ?? 'The journey,'}
             <br />
-            <em>{portfolio.headline ?? "at a glance."}</em>
+            <em>{portfolio.headline ?? 'at a glance.'}</em>
           </h1>
           <p className="portfolio-lead">
-            {portfolio.introduction ??
-              "Explore my projects, experience and interests."}
+            {portfolio.introduction ?? 'Explore my projects, experience and interests.'}
           </p>
           {!failed && (
             <button className="primary-action" onClick={onExplore}>
@@ -46,13 +45,10 @@ export function PortfolioView({
             className={`portfolio-section section-${z.id}`}
             id={z.id}
             key={z.id}
-            style={{ "--zone-color": z.color } as React.CSSProperties}
+            style={{ '--zone-color': z.color } as React.CSSProperties}
           >
             <div className="section-heading">
-              <span
-                className="section-marker"
-                style={{ background: z.color }}
-              />
+              <span className="section-marker" style={{ background: z.color }} />
               <h2>{z.name}</h2>
             </div>
             <p className="section-description">{z.description}</p>

@@ -1,0 +1,9 @@
+node_modules
+dist
+.test-build
+package-lock.json
+*.tsbuildinfo
+BUNDLE_REPORT.json
+BACKLOG.md
+RELEASE_STATUS.md
+VERIFICATION.md

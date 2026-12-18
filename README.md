@@ -20,3 +20,5 @@ npm run build
 ```sh
 npm test
 ```
+
+Run npm run check before opening a pull request.

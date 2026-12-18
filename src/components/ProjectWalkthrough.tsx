@@ -1,12 +1,9 @@
-import { useState } from "react";
-import type { Project } from "../data/portfolio";
+import { useState } from 'react';
+import type { Project } from '../data/portfolio';
 export function ProjectWalkthrough({ project }: { project: Project }) {
   const [step, setStep] = useState(0);
   return (
-    <section
-      className="project-walkthrough"
-      aria-label={`${project.title} approach walkthrough`}
-    >
+    <section className="project-walkthrough" aria-label={`${project.title} approach walkthrough`}>
       <h4>Explore the approach</h4>
       <div className="walkthrough-steps">
         {project.approach.map((_, i) => (

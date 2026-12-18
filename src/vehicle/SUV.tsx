@@ -1,8 +1,8 @@
-import { useRef, useEffect } from "react";
-import { attachPhysics, initPhysics, WHEELS } from "./physics";
-import { useFrame } from "@react-three/fiber";
-import { Group, Vector3, MeshStandardMaterial } from "three";
-import type { DriveInput, VehicleController } from "./controller";
+import { useRef, useEffect } from 'react';
+import { attachPhysics, initPhysics, WHEELS } from './physics';
+import { useFrame } from '@react-three/fiber';
+import { Group, Vector3, MeshStandardMaterial } from 'three';
+import type { DriveInput, VehicleController } from './controller';
 export function SUV({
   controller,
   input,
@@ -42,16 +42,10 @@ export function SUV({
     if (active) controller.step(input.current, dt);
     const s = controller.state;
     brakeLights.current.forEach((light) => {
-      if (light)
-        light.emissiveIntensity = active && input.current.brake ? 3 : 0.5;
+      if (light) light.emissiveIntensity = active && input.current.brake ? 3 : 0.5;
     });
     car.current.position.set(s.x, s.y, s.z);
-    car.current.quaternion.set(
-      s.rotation.x,
-      s.rotation.y,
-      s.rotation.z,
-      s.rotation.w,
-    );
+    car.current.quaternion.set(s.rotation.x, s.rotation.y, s.rotation.z, s.rotation.w);
     s.wheels.forEach((wheel, i) => {
       const g = wheelGroups.current[i],
         r = wheelRolls.current[i];
@@ -77,27 +71,15 @@ export function SUV({
       <group position={[0, -0.52, 0]}>
         <mesh position={[0, 0.52, 0]} castShadow>
           <boxGeometry args={[1.65, 0.65, 3.1]} />
-          <meshStandardMaterial
-            color="#111923"
-            metalness={0.55}
-            roughness={0.35}
-          />
+          <meshStandardMaterial color="#111923" metalness={0.55} roughness={0.35} />
         </mesh>
         <mesh position={[0, 1.05, 0.18]} castShadow>
           <boxGeometry args={[1.5, 0.65, 1.8]} />
-          <meshStandardMaterial
-            color="#172634"
-            metalness={0.45}
-            roughness={0.3}
-          />
+          <meshStandardMaterial color="#172634" metalness={0.45} roughness={0.3} />
         </mesh>
         <mesh position={[0, 1.11, -0.735]} rotation={[-0.15, 0, 0]}>
           <boxGeometry args={[1.3, 0.45, 0.05]} />
-          <meshStandardMaterial
-            color="#559cad"
-            metalness={0.6}
-            roughness={0.15}
-          />
+          <meshStandardMaterial color="#559cad" metalness={0.6} roughness={0.15} />
         </mesh>
         {[-1, 1].map((side) => (
           <group key={side}>
@@ -107,11 +89,7 @@ export function SUV({
             </mesh>
             <mesh position={[side * 0.52, 0.65, -1.56]}>
               <boxGeometry args={[0.4, 0.16, 0.04]} />
-              <meshStandardMaterial
-                color="#cfffff"
-                emissive="#84ffff"
-                emissiveIntensity={2}
-              />
+              <meshStandardMaterial color="#cfffff" emissive="#84ffff" emissiveIntensity={2} />
             </mesh>
             <mesh position={[side * 0.58, 0.65, 1.56]}>
               <boxGeometry args={[0.25, 0.14, 0.04]} />
@@ -153,11 +131,7 @@ export function SUV({
             </mesh>
             <mesh rotation={[0, 0, Math.PI / 2]}>
               <cylinderGeometry args={[0.23, 0.23, 0.28, 8]} />
-              <meshStandardMaterial
-                color="#c9d9df"
-                metalness={0.65}
-                roughness={0.3}
-              />
+              <meshStandardMaterial color="#c9d9df" metalness={0.65} roughness={0.3} />
             </mesh>
             <mesh position={[point.x < 0 ? -0.15 : 0.15, 0, 0]}>
               <boxGeometry args={[0.025, 0.36, 0.06]} />

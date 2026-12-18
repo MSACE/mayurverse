@@ -1,6 +1,6 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 :root {
-  font-family: "DM Sans", sans-serif;
+  font-family: 'DM Sans', sans-serif;
   color: #e8f2f8;
   background: #080f1c;
   font-synthesis: none;
@@ -60,14 +60,14 @@ header {
   gap: 13px;
   align-items: center;
   text-decoration: none;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   font-weight: 700;
   letter-spacing: 1.5px;
   font-size: 22px;
 }
 .brand small {
   display: block;
-  font-family: "DM Sans", sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-size: 9px;
   letter-spacing: 2px;
   font-weight: 400;
@@ -147,7 +147,7 @@ header {
   background: #79efcf;
 }
 h1 {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   font-weight: 500;
   letter-spacing: -2.4px;
   line-height: 1.12;
@@ -177,7 +177,7 @@ em {
   border-left: 2px solid #6be4d6;
 }
 .location h2 {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   font-size: 22px;
   font-weight: 500;
   margin: 10px 0;
@@ -227,7 +227,7 @@ em {
   line-height: 1.5;
 }
 .map-footer b {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   font-size: 20px;
   color: #dfefef;
 }
@@ -265,7 +265,7 @@ kbd {
   border-radius: 4px;
   padding: 3px 5px;
   font:
-    11px "DM Sans",
+    11px 'DM Sans',
     sans-serif;
   background: #142436;
   color: #d7e6ed;
@@ -350,7 +350,7 @@ kbd {
   box-shadow: 0 20px 100px #0008;
 }
 .detail h2 {
-  font-family: "Space Grotesk";
+  font-family: 'Space Grotesk';
   font-size: 27px;
 }
 .detail p {
@@ -399,7 +399,7 @@ kbd {
   border-radius: 0 0 12px 12px;
 }
 .portfolio-grid h2 {
-  font: 500 26px "Space Grotesk";
+  font: 500 26px 'Space Grotesk';
   color: var(--zone-color);
 }
 .portfolio-grid p {
@@ -819,8 +819,7 @@ kbd {
   color: #294d42;
 }
 .portfolio-mode {
-  background:
-    radial-gradient(ellipse at top right, #fff0c2, transparent 50%), #eef7e8;
+  background: radial-gradient(ellipse at top right, #fff0c2, transparent 50%), #eef7e8;
 }
 .notice {
   border-color: #b4cba8;
@@ -1078,7 +1077,7 @@ kbd {
 }
 .dialog-body h2 {
   font:
-    600 34px "Space Grotesk",
+    600 34px 'Space Grotesk',
     sans-serif;
   margin: 20px 0 10px;
 }
@@ -1117,7 +1116,7 @@ kbd {
   padding: 7px 12px;
   border-radius: 20px;
 }
-.project-filters button[aria-pressed="true"] {
+.project-filters button[aria-pressed='true'] {
   background: #ffdc83;
   border-color: #e4b65b;
 }
@@ -1157,7 +1156,7 @@ kbd {
 }
 .project-body h3 {
   font:
-    600 28px "Space Grotesk",
+    600 28px 'Space Grotesk',
     sans-serif;
   margin: 12px 0;
 }
@@ -1197,7 +1196,7 @@ kbd {
   top: 25px;
   z-index: 1;
   font:
-    bold 52px "Space Grotesk",
+    bold 52px 'Space Grotesk',
     sans-serif;
   letter-spacing: -4px;
   color: #fffef3;
@@ -1251,7 +1250,7 @@ kbd {
   padding: 6px 0 24px 12px;
 }
 .timeline > li:before {
-  content: "";
+  content: '';
   position: absolute;
   left: -27px;
   top: 12px;
@@ -1314,7 +1313,7 @@ kbd {
 }
 .portfolio-stamp > span {
   font:
-    700 110px "Space Grotesk",
+    700 110px 'Space Grotesk',
     sans-serif;
   color: #4d755a;
   line-height: 1;
@@ -1581,7 +1580,7 @@ kbd {
   box-shadow: 0 5px 0 #78916633;
 }
 .sprint-panel strong {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
 }
 .sprint-panel p {
   font-size: 12px;
@@ -1615,7 +1614,7 @@ kbd {
   padding: 0;
   background: #fff;
 }
-.walkthrough-steps button[aria-pressed="true"] {
+.walkthrough-steps button[aria-pressed='true'] {
   background: #ffd371;
   border-color: #ba8c31;
 }
@@ -1682,7 +1681,7 @@ kbd {
   text-align: center;
 }
 .world-loading h2 {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   margin: 20px 0 4px;
 }
 .world-loading p {
@@ -1868,7 +1867,7 @@ kbd {
   color: #23434b;
   cursor: pointer;
 }
-.hub-tabs button[aria-pressed="true"] {
+.hub-tabs button[aria-pressed='true'] {
   background: #24534b;
   color: white;
 }

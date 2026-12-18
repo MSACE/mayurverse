@@ -1,20 +1,16 @@
-import { SkillsLab } from "./SkillsLab";
-import { ContactForm } from "./ContactForm";
-import { ProjectWalkthrough } from "./ProjectWalkthrough";
-import { useState } from "react";
-import { portfolio, publicLink } from "../data/portfolio";
-import type { Zone } from "../data/zones";
+import { SkillsLab } from './SkillsLab';
+import { ContactForm } from './ContactForm';
+import { ProjectWalkthrough } from './ProjectWalkthrough';
+import { useState } from 'react';
+import { portfolio, publicLink } from '../data/portfolio';
+import type { Zone } from '../data/zones';
 function Link({ url, children }: { url: string; children: React.ReactNode }) {
   const href = publicLink(url);
   return href ? (
     <a
       className="content-link"
-      href={
-        href.startsWith("/") ? import.meta.env.BASE_URL + href.slice(1) : href
-      }
-      target={
-        href.startsWith("http") || href.endsWith(".pdf") ? "_blank" : undefined
-      }
+      href={href.startsWith('/') ? import.meta.env.BASE_URL + href.slice(1) : href}
+      target={href.startsWith('http') || href.endsWith('.pdf') ? '_blank' : undefined}
       rel="noopener noreferrer"
     >
       {children}
@@ -23,14 +19,14 @@ function Link({ url, children }: { url: string; children: React.ReactNode }) {
 }
 export function ProjectGallery({ projectId }: { projectId?: string }) {
   const [query, setQuery] = useState(
-    portfolio.projects.find((p) => p.id === projectId)?.title ?? "",
+    portfolio.projects.find((p) => p.id === projectId)?.title ?? '',
   );
-  const [tag, setTag] = useState("All");
-  const tags = ["All", ...new Set(portfolio.projects.flatMap((p) => p.tags))];
+  const [tag, setTag] = useState('All');
+  const tags = ['All', ...new Set(portfolio.projects.flatMap((p) => p.tags))];
   const projects = portfolio.projects.filter(
     (p) =>
-      (tag === "All" || p.tags.includes(tag)) &&
-      `${p.title} ${p.summary} ${p.tags.join(" ")}`
+      (tag === 'All' || p.tags.includes(tag)) &&
+      `${p.title} ${p.summary} ${p.tags.join(' ')}`
         .toLowerCase()
         .includes(query.toLowerCase().trim()),
   );
@@ -45,10 +41,7 @@ export function ProjectGallery({ projectId }: { projectId?: string }) {
           placeholder="Search projects or technologies"
         />
       </label>
-      <div
-        className="project-filters"
-        aria-label="Filter projects by technology"
-      >
+      <div className="project-filters" aria-label="Filter projects by technology">
         {tags.map((t) => (
           <button key={t} aria-pressed={tag === t} onClick={() => setTag(t)}>
             {t}
@@ -56,7 +49,7 @@ export function ProjectGallery({ projectId }: { projectId?: string }) {
         ))}
       </div>
       <p className="result-count" role="status">
-        {projects.length} {projects.length === 1 ? "project" : "projects"}
+        {projects.length} {projects.length === 1 ? 'project' : 'projects'}
       </p>
       {projects.map((p) => (
         <article className="project-card" key={p.id}>
@@ -104,8 +97,8 @@ export function ProjectGallery({ projectId }: { projectId?: string }) {
           <p>No projects match this search.</p>
           <button
             onClick={() => {
-              setQuery("");
-              setTag("All");
+              setQuery('');
+              setTag('All');
             }}
           >
             Clear filters
@@ -122,17 +115,17 @@ export function PortfolioContent({
   projectId,
 }: {
   projectId?: string;
-  zoneId: Zone["id"];
+  zoneId: Zone['id'];
   onExplore?: () => void;
   onRamps?: () => void;
 }) {
   switch (zoneId) {
-    case "welcome":
+    case 'welcome':
       return (
         <div>
           <p>
-            Welcome to MAYURVERSE. Take a scenic route through the city or jump
-            straight to the sections that interest you.
+            Welcome to MAYURVERSE. Take a scenic route through the city or jump straight to the
+            sections that interest you.
           </p>
           <div className="welcome-choices">
             <span>8 places to explore</span>
@@ -145,7 +138,7 @@ export function PortfolioContent({
           )}
         </div>
       );
-    case "about":
+    case 'about':
       return (
         <div>
           {portfolio.introduction ? <p>{portfolio.introduction}</p> : null}
@@ -164,7 +157,7 @@ export function PortfolioContent({
           ) : null}
         </div>
       );
-    case "skills":
+    case 'skills':
       return portfolio.skills.length ? (
         <div className="skill-groups">
           <SkillsLab />
@@ -180,9 +173,9 @@ export function PortfolioContent({
           ))}
         </div>
       ) : null;
-    case "projects":
+    case 'projects':
       return <ProjectGallery projectId={projectId} />;
-    case "experience":
+    case 'experience':
       return portfolio.experience.length ? (
         <ol className="timeline">
           {portfolio.experience.map((item, i) => (
@@ -199,7 +192,7 @@ export function PortfolioContent({
           ))}
         </ol>
       ) : null;
-    case "education":
+    case 'education':
       return portfolio.education.length ? (
         <ol className="timeline">
           {portfolio.education.map((item, i) => (
@@ -213,7 +206,7 @@ export function PortfolioContent({
           ))}
         </ol>
       ) : null;
-    case "contact":
+    case 'contact':
       return portfolio.contacts.length ? (
         <div className="contact-links">
           <p>Start a conversation through one of these channels.</p>
@@ -225,13 +218,10 @@ export function PortfolioContent({
           ))}
         </div>
       ) : null;
-    case "playground":
+    case 'playground':
       return (
         <div>
-          <p>
-            Take the orange ramp, explore the trails, and put the SUV’s
-            suspension to work.
-          </p>
+          <p>Take the orange ramp, explore the trails, and put the SUV’s suspension to work.</p>
           <div className="control-guide">
             <span>
               <kbd>WASD</kbd> Drive
@@ -247,8 +237,8 @@ export function PortfolioContent({
             </span>
           </div>
           <p>
-            Press E near a zone to open it. Open all eight zones to fill your
-            exploration passport for this visit.
+            Press E near a zone to open it. Open all eight zones to fill your exploration passport
+            for this visit.
           </p>
           {onRamps && (
             <button className="primary-action" onClick={onRamps}>

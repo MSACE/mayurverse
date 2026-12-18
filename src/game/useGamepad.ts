@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { axis } from "./exploration";
+import { useEffect } from 'react';
+import { axis } from './exploration';
 export function useGamepad(
   enabled: boolean,
   active: boolean,
@@ -13,12 +13,11 @@ export function useGamepad(
     let frame = 0;
     const tick = () => {
       const pad = Array.from(navigator.getGamepads?.() ?? []).find(
-        (p) => p?.mapping === "standard",
+        (p) => p?.mapping === 'standard',
       );
       if (pad && document.hasFocus()) {
         onInput(
-          (pad.buttons[7]?.value ?? 0) - (pad.buttons[6]?.value ?? 0) ||
-            -axis(pad.axes[1] ?? 0),
+          (pad.buttons[7]?.value ?? 0) - (pad.buttons[6]?.value ?? 0) || -axis(pad.axes[1] ?? 0),
           -axis(pad.axes[0] ?? 0),
           !!pad.buttons[0]?.pressed,
         );

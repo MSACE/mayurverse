@@ -1,10 +1,6 @@
-import RAPIER from "./rapier-runtime.js";
-import { collisionBoxes } from "../world/collisionLayout.js";
-import {
-  LIMIT,
-  type DriveInput,
-  type VehicleController,
-} from "./controller.js";
+import RAPIER from './rapier-runtime.js';
+import { collisionBoxes } from '../world/collisionLayout.js';
+import { LIMIT, type DriveInput, type VehicleController } from './controller.js';
 export const WHEELS = [
   { x: -0.91, y: 0.1, z: -1 },
   { x: 0.91, y: 0.1, z: -1 },
@@ -17,21 +13,12 @@ export function attachPhysics(bridge: VehicleController) {
   const world = new RAPIER.World({ x: 0, y: -9.81, z: 0 });
   world.timestep = 1 / 60;
   for (const box of collisionBoxes()) {
-    const c = RAPIER.ColliderDesc.cuboid(
-      box.size[0] / 2,
-      box.size[1] / 2,
-      box.size[2] / 2,
-    )
+    const c = RAPIER.ColliderDesc.cuboid(box.size[0] / 2, box.size[1] / 2, box.size[2] / 2)
       .setTranslation(...box.position)
       .setFriction(0.8)
       .setRestitution(0.02);
     if (box.rotation)
-      c.setRotation({
-        x: Math.sin(box.rotation / 2),
-        y: 0,
-        z: 0,
-        w: Math.cos(box.rotation / 2),
-      });
+      c.setRotation({ x: Math.sin(box.rotation / 2), y: 0, z: 0, w: Math.cos(box.rotation / 2) });
     world.createCollider(c);
   }
   const body = world.createRigidBody(
@@ -57,13 +44,7 @@ export function attachPhysics(bridge: VehicleController) {
   vehicle.indexUpAxis = 1;
   vehicle.setIndexForwardAxis = 2;
   WHEELS.forEach((point, i) => {
-    vehicle.addWheel(
-      point,
-      { x: 0, y: -1, z: 0 },
-      { x: -1, y: 0, z: 0 },
-      0.45,
-      0.42,
-    );
+    vehicle.addWheel(point, { x: 0, y: -1, z: 0 }, { x: -1, y: 0, z: 0 }, 0.45, 0.42);
     vehicle.setWheelSuspensionStiffness(i, 35);
     vehicle.setWheelSuspensionCompression(i, 4.4);
     vehicle.setWheelSuspensionRelaxation(i, 3.2);
@@ -128,9 +109,7 @@ export function attachPhysics(bridge: VehicleController) {
     accumulator += Math.min(Math.max(dt, 0), 0.1);
     while (accumulator >= 1 / 60) {
       const speed = bridge.state.speed;
-      steering +=
-        (input.steer * (0.48 / (1 + Math.abs(speed) * 0.045)) - steering) *
-        0.14;
+      steering += (input.steer * (0.48 / (1 + Math.abs(speed) * 0.045)) - steering) * 0.14;
       const opposing = input.throttle !== 0 && input.throttle * speed < -0.6;
       const limited = input.throttle > 0 ? speed > 16 : speed < -7;
       for (let i = 0; i < 4; i++) {
@@ -139,10 +118,7 @@ export function attachPhysics(bridge: VehicleController) {
           i,
           input.brake || opposing || limited ? 0 : -input.throttle * 850,
         );
-        vehicle.setWheelBrake(
-          i,
-          input.brake ? 12 : opposing ? 10 : input.throttle === 0 ? 1.5 : 0,
-        );
+        vehicle.setWheelBrake(i, input.brake ? 12 : opposing ? 10 : input.throttle === 0 ? 1.5 : 0);
       }
       vehicle.updateVehicle(
         1 / 60,

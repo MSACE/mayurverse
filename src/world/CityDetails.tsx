@@ -22,11 +22,7 @@ export function CityDetails({ night }: { night: boolean }) {
         <group key={i} position={[x, y, z]} rotation={[0.15, 0, 0]}>
           <mesh>
             <boxGeometry args={[2, 0.12, 1.6]} />
-            <meshStandardMaterial
-              color="#23496a"
-              metalness={0.35}
-              roughness={0.4}
-            />
+            <meshStandardMaterial color="#23496a" metalness={0.35} roughness={0.4} />
           </mesh>
           {[-0.6, 0, 0.6].map((offset) => (
             <mesh key={offset} position={[offset, 0.07, 0]}>
@@ -46,11 +42,7 @@ export function CityDetails({ night }: { night: boolean }) {
       </mesh>
       {[-23, -9, 9, 23].flatMap((x) =>
         [-20, 4, 20].map((z) => (
-          <mesh
-            key={`${x}:${z}`}
-            position={[x + 0.4, 0.125, z]}
-            rotation={[-Math.PI / 2, 0, 0]}
-          >
+          <mesh key={`${x}:${z}`} position={[x + 0.4, 0.125, z]} rotation={[-Math.PI / 2, 0, 0]}>
             <circleGeometry args={[1.15, 16]} />
             <meshBasicMaterial
               color="#ffd780"

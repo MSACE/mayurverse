@@ -1,4 +1,4 @@
-import { Float } from "@react-three/drei";
+import { Float } from '@react-three/drei';
 function Tree({ x, z, size = 1 }: { x: number; z: number; size?: number }) {
   return (
     <group position={[x, 0, z]} scale={size}>
@@ -26,11 +26,7 @@ export default function Landscape({
 }) {
   return (
     <group>
-      <mesh
-        rotation={[-Math.PI / 2, 0, 0]}
-        position={[0, -0.1, 0]}
-        receiveShadow
-      >
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.1, 0]} receiveShadow>
         <circleGeometry args={[110, 64]} />
         <meshStandardMaterial color="#94d55a" />
       </mesh>
@@ -40,10 +36,7 @@ export default function Landscape({
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.65, 0]}>
         <planeGeometry args={[1500, 1500]} />
-        <meshStandardMaterial
-          color={night ? "#173955" : "#5dd9e6"}
-          roughness={0.35}
-        />
+        <meshStandardMaterial color={night ? '#173955' : '#5dd9e6'} roughness={0.35} />
       </mesh>
       {[-45, 45].map((x) => (
         <mesh key={x} position={[x, -0.04, 0]} receiveShadow>
@@ -79,17 +72,14 @@ export default function Landscape({
             castShadow
           >
             <icosahedronGeometry args={[7 + (i % 3) * 3, 1]} />
-            <meshStandardMaterial
-              color={i % 2 ? "#77bf5a" : "#a6d975"}
-              flatShading
-            />
+            <meshStandardMaterial color={i % 2 ? '#77bf5a' : '#a6d975'} flatShading />
           </mesh>
         );
       })}
       <group position={[-57, 0, -25]}>
         <mesh position={[0, 0.01, 0]} rotation={[-Math.PI / 2, 0, 0]}>
           <circleGeometry args={[9, 32]} />
-          <meshStandardMaterial color={night ? "#215979" : "#40bddd"} />
+          <meshStandardMaterial color={night ? '#215979' : '#40bddd'} />
         </mesh>
         <mesh position={[0, 0.4, 0]}>
           <boxGeometry args={[20, 0.4, 3]} />
@@ -116,11 +106,7 @@ export default function Landscape({
           <meshStandardMaterial color="#ff775b" />
         </mesh>
       </group>
-      <Float
-        speed={reducedMotion ? 0 : 1}
-        rotationIntensity={0.03}
-        floatIntensity={1}
-      >
+      <Float speed={reducedMotion ? 0 : 1} rotationIntensity={0.03} floatIntensity={1}>
         <group position={[-32, 18, -40]}>
           <mesh scale={[1, 1.3, 1]}>
             <sphereGeometry args={[3, 12, 8]} />
@@ -146,11 +132,7 @@ export default function Landscape({
       ].map(([x, y, z], i) => (
         <group key={i} position={[x, y, z]}>
           {[-3, 0, 3].map((offset, n) => (
-            <mesh
-              key={n}
-              position={[offset, n === 1 ? 1 : 0, 0]}
-              scale={[2, 1, 1]}
-            >
+            <mesh key={n} position={[offset, n === 1 ? 1 : 0, 0]} scale={[2, 1, 1]}>
               <sphereGeometry args={[2, 8, 6]} />
               <meshStandardMaterial color="#ffffff" flatShading />
             </mesh>

@@ -1,4 +1,4 @@
-import { barriers, ramps } from "./collisionLayout";
+import { barriers, ramps } from './collisionLayout';
 export function DrivingCourse() {
   return (
     <group>
@@ -9,10 +9,7 @@ export function DrivingCourse() {
             <meshStandardMaterial color={r.color} />
           </mesh>
           {[-1, 1].map((side) => (
-            <mesh
-              key={side}
-              position={[side * (r.size[0] / 2 - 0.15), 0.17, 0]}
-            >
+            <mesh key={side} position={[side * (r.size[0] / 2 - 0.15), 0.17, 0]}>
               <boxGeometry args={[0.15, 0.04, r.size[2]]} />
               <meshStandardMaterial color="#fff1c4" />
             </mesh>

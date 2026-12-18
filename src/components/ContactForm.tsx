@@ -1,28 +1,23 @@
-import { useState } from "react";
+import { useState } from 'react';
 export function ContactForm() {
-  const [name, setName] = useState("");
-  const [message, setMessage] = useState("");
+  const [name, setName] = useState('');
+  const [message, setMessage] = useState('');
   return (
     <form
       className="contact-form"
       onSubmit={(e) => {
         e.preventDefault();
         window.location.href =
-          "mailto:mayurace007@gmail.com?subject=" +
-          encodeURIComponent("MAYURVERSE enquiry from " + name) +
-          "&body=" +
-          encodeURIComponent(message + "\n\nFrom: " + name);
+          'mailto:mayurace007@gmail.com?subject=' +
+          encodeURIComponent('MAYURVERSE enquiry from ' + name) +
+          '&body=' +
+          encodeURIComponent(message + '\n\nFrom: ' + name);
       }}
     >
       <h3>Start a conversation</h3>
       <label>
         Your name
-        <input
-          required
-          maxLength={100}
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
+        <input required maxLength={100} value={name} onChange={(e) => setName(e.target.value)} />
       </label>
       <label>
         Message

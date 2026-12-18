@@ -1,6 +1,6 @@
-import { useEffect, useRef } from "react";
-import type { Zone } from "../data/zones";
-import { PortfolioContent } from "./PortfolioContent";
+import { useEffect, useRef } from 'react';
+import type { Zone } from '../data/zones';
+import { PortfolioContent } from './PortfolioContent';
 export function ZoneDialog({
   zone,
   onClose,
@@ -55,11 +55,7 @@ export function ZoneDialog({
       <div className="dialog-body">
         <h2 id="zone-title">{zone.name}</h2>
         <p className="zone-description">{zone.description}</p>
-        <PortfolioContent
-          projectId={projectId}
-          zoneId={zone.id}
-          onRamps={onRamps}
-        />
+        <PortfolioContent projectId={projectId} zoneId={zone.id} onRamps={onRamps} />
       </div>
       <div className="dialog-footer">
         <button onClick={onClose}>Back to driving</button>

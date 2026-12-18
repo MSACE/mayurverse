@@ -33,11 +33,7 @@ export function createController(): VehicleController {
     ready: false,
     grounded: 0,
     recovered: 0,
-    wheels: Array.from({ length: 4 }, () => ({
-      length: 0.45,
-      steer: 0,
-      spin: 0,
-    })),
+    wheels: Array.from({ length: 4 }, () => ({ length: 0.45, steer: 0, spin: 0 })),
   };
   return {
     state,

@@ -1,7 +1,7 @@
-import { useMemo, useRef } from "react";
-import { useFrame } from "@react-three/fiber";
-import { BufferAttribute, BufferGeometry, Points } from "three";
-import { useEffect } from "react";
+import { useMemo, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
+import { BufferAttribute, BufferGeometry, Points } from 'three';
+import { useEffect } from 'react';
 export function Weather({
   enabled,
   active,
@@ -20,7 +20,7 @@ export function Weather({
       p[i * 3 + 2] = Math.cos(i * 29.7) * 72;
     }
     const g = new BufferGeometry();
-    g.setAttribute("position", new BufferAttribute(p, 3));
+    g.setAttribute('position', new BufferAttribute(p, 3));
     return g;
   }, []);
   useEffect(() => () => geometry.dispose(), [geometry]);

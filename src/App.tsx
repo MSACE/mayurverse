@@ -1,25 +1,18 @@
-import { ExplorerHub } from "./components/ExplorerHub";
-import { useGamepad } from "./game/useGamepad";
-import { useAudio } from "./game/useAudio";
-import { collect, distanceStep, tokens } from "./game/exploration";
-import { useSprint } from "./game/useSprint";
-import { checkpoints } from "./game/sprint";
-import { DriveStick } from "./components/DriveStick";
-import {
-  lazy,
-  Suspense,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
-import { zones, type Zone } from "./data/zones";
-import { createController, type DriveInput } from "./vehicle/controller";
-import { SceneBoundary } from "./components/SceneBoundary";
-import { ZoneDialog } from "./components/ZoneDialog";
-import { PortfolioView } from "./components/PortfolioView";
-import { portfolio } from "./data/portfolio";
-const World = lazy(() => import("./world/World"));
+import { ExplorerHub } from './components/ExplorerHub';
+import { useGamepad } from './game/useGamepad';
+import { useAudio } from './game/useAudio';
+import { collect, distanceStep, tokens } from './game/exploration';
+import { useSprint } from './game/useSprint';
+import { checkpoints } from './game/sprint';
+import { DriveStick } from './components/DriveStick';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { zones, type Zone } from './data/zones';
+import { createController, type DriveInput } from './vehicle/controller';
+import { SceneBoundary } from './components/SceneBoundary';
+import { ZoneDialog } from './components/ZoneDialog';
+import { PortfolioView } from './components/PortfolioView';
+import { portfolio } from './data/portfolio';
+const World = lazy(() => import('./world/World'));
 function nearestZone(x: number, z: number, preferred: Zone) {
   const nearest = zones.reduce((a, b) =>
     Math.hypot(x - a.x, z - a.z) <= Math.hypot(x - b.x, z - b.z) ? a : b,
@@ -30,22 +23,22 @@ function nearestZone(x: number, z: number, preferred: Zone) {
     : nearest;
 }
 const drivingKeys = [
-  "KeyW",
-  "KeyS",
-  "KeyA",
-  "KeyD",
-  "ArrowUp",
-  "ArrowDown",
-  "ArrowLeft",
-  "ArrowRight",
-  "Space",
+  'KeyW',
+  'KeyS',
+  'KeyA',
+  'KeyD',
+  'ArrowUp',
+  'ArrowDown',
+  'ArrowLeft',
+  'ArrowRight',
+  'Space',
 ];
 export default function App() {
-  const [mode, setMode] = useState<"world" | "portfolio">(() =>
-    new URLSearchParams(window.location.search).get("view") === "portfolio" ||
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? "portfolio"
-      : "world",
+  const [mode, setMode] = useState<'world' | 'portfolio'>(() =>
+    new URLSearchParams(window.location.search).get('view') === 'portfolio' ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 'portfolio'
+      : 'world',
   );
   const [rain, setRain] = useState(false);
   const [hub, setHub] = useState(false);
@@ -53,16 +46,14 @@ export default function App() {
   const [sound, setSound] = useState(false);
   const [remember, setRemember] = useState(() => {
     try {
-      return localStorage.getItem("mayurverse-discoveries") !== null;
+      return localStorage.getItem('mayurverse-discoveries') !== null;
     } catch {
       return false;
     }
   });
   const [found, setFound] = useState<string[]>(() => {
     try {
-      const saved = JSON.parse(
-        localStorage.getItem("mayurverse-discoveries") ?? "[]",
-      );
+      const saved = JSON.parse(localStorage.getItem('mayurverse-discoveries') ?? '[]');
       return Array.isArray(saved)
         ? saved.filter((id: unknown) => tokens.some((t) => t.id === id))
         : [];
@@ -75,16 +66,15 @@ export default function App() {
   const pad = useRef({ throttle: 0, steer: 0, brake: false });
   useEffect(() => {
     try {
-      if (remember)
-        localStorage.setItem("mayurverse-discoveries", JSON.stringify(found));
-      else localStorage.removeItem("mayurverse-discoveries");
+      if (remember) localStorage.setItem('mayurverse-discoveries', JSON.stringify(found));
+      else localStorage.removeItem('mayurverse-discoveries');
     } catch {
       /* Private browsing can block storage. */
     }
   }, [remember, found]);
   const [night, setNight] = useState(false);
   const [simpleGraphics, setSimpleGraphics] = useState(
-    () => window.matchMedia("(max-width:700px)").matches,
+    () => window.matchMedia('(max-width:700px)').matches,
   );
   const [projectId, setProjectId] = useState<string | undefined>();
   const [useStick, setUseStick] = useState(true);
@@ -97,11 +87,11 @@ export default function App() {
   const [detail, setDetail] = useState(false);
   const [failed, setFailed] = useState(false);
   const [motion, setMotion] = useState(
-    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
-  const [worldVisited, setWorldVisited] = useState(mode === "world");
+  const [worldVisited, setWorldVisited] = useState(mode === 'world');
   useEffect(() => {
-    if (mode === "world") setWorldVisited(true);
+    if (mode === 'world') setWorldVisited(true);
   }, [mode]);
   const [telemetry, setTelemetry] = useState({ x: 7, z: 17, speed: 0 });
   const controller = useRef(createController()).current;
@@ -112,16 +102,11 @@ export default function App() {
     cancel: cancelSprint,
   } = useSprint(
     controller,
-    mode === "world" &&
-      !paused &&
-      !detail &&
-      !hub &&
-      !hidden &&
-      controller.state.ready,
+    mode === 'world' && !paused && !detail && !hub && !hidden && controller.state.ready,
   );
   const resetCar = useCallback(
     (x: number, z: number) => {
-      cancelSprint("Run cancelled by reset or quick travel.");
+      cancelSprint('Run cancelled by reset or quick travel.');
       lastPosition.current = null;
       controller.reset(x, z);
       setTelemetry({ x, z, speed: 0 });
@@ -142,18 +127,14 @@ export default function App() {
       setProjectId(undefined);
       setSelected(zone);
       setDetail(true);
-      setVisited((previous) =>
-        previous.includes(zone.id) ? previous : [...previous, zone.id],
-      );
+      setVisited((previous) => (previous.includes(zone.id) ? previous : [...previous, zone.id]));
     },
     [clear],
   );
   useEffect(() => {
-    if (mode === "portfolio" && pendingSection) {
+    if (mode === 'portfolio' && pendingSection) {
       const frame = requestAnimationFrame(() => {
-        document
-          .getElementById(pendingSection)
-          ?.scrollIntoView({ block: "start" });
+        document.getElementById(pendingSection)?.scrollIntoView({ block: 'start' });
         setPendingSection(null);
       });
       return () => cancelAnimationFrame(frame);
@@ -163,16 +144,15 @@ export default function App() {
     const k = pressed.current;
     input.current = {
       throttle:
-        Number(k.has("KeyW") || k.has("ArrowUp")) -
-          Number(k.has("KeyS") || k.has("ArrowDown")) ||
+        Number(k.has('KeyW') || k.has('ArrowUp')) - Number(k.has('KeyS') || k.has('ArrowDown')) ||
         analog.current.throttle ||
         pad.current.throttle,
       steer:
-        Number(k.has("KeyA") || k.has("ArrowLeft")) -
-          Number(k.has("KeyD") || k.has("ArrowRight")) ||
+        Number(k.has('KeyA') || k.has('ArrowLeft')) -
+          Number(k.has('KeyD') || k.has('ArrowRight')) ||
         analog.current.steer ||
         pad.current.steer,
-      brake: k.has("Space") || pad.current.brake,
+      brake: k.has('Space') || pad.current.brake,
     };
   }, []);
   const onPad = useCallback(
@@ -182,26 +162,11 @@ export default function App() {
     },
     [sync],
   );
-  useGamepad(
-    gamepad,
-    mode === "world" && !paused && !detail && !hub && !hidden,
-    onPad,
-  );
-  useAudio(
-    sound,
-    mode === "world" && !paused && !detail && !hub && !hidden,
-    telemetry.speed,
-  );
+  useGamepad(gamepad, mode === 'world' && !paused && !detail && !hub && !hidden, onPad);
+  useAudio(sound, mode === 'world' && !paused && !detail && !hub && !hidden, telemetry.speed);
   useEffect(() => {
     const current = { x: telemetry.x, z: telemetry.z };
-    if (
-      mode === "world" &&
-      !paused &&
-      !detail &&
-      !hub &&
-      !hidden &&
-      controller.state.ready
-    ) {
+    if (mode === 'world' && !paused && !detail && !hub && !hidden && controller.state.ready) {
       setFound((previous) => {
         const next = collect(previous, current.x, current.z);
         return next.length === previous.length ? previous : next;
@@ -225,12 +190,12 @@ export default function App() {
       setHidden(document.hidden);
       clear();
     };
-    document.addEventListener("visibilitychange", visibility);
-    return () => document.removeEventListener("visibilitychange", visibility);
+    document.addEventListener('visibilitychange', visibility);
+    return () => document.removeEventListener('visibilitychange', visibility);
   }, [clear]);
   const fail = useCallback(() => {
     setFailed(true);
-    setMode("portfolio");
+    setMode('portfolio');
   }, []);
   const onMove = useCallback(
     (x: number, z: number, speed: number) => setTelemetry({ x, z, speed }),
@@ -240,28 +205,23 @@ export default function App() {
     clear();
     const down = (e: KeyboardEvent) => {
       if (
-        mode !== "world" ||
+        mode !== 'world' ||
         detail ||
         hub ||
         e.altKey ||
         e.ctrlKey ||
         e.metaKey ||
-        /^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(
-          (e.target as HTMLElement).tagName,
-        )
+        /^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test((e.target as HTMLElement).tagName)
       )
         return;
-      if (e.code === "KeyE" && !e.repeat) {
+      if (e.code === 'KeyE' && !e.repeat) {
         const state = controller.state;
         const zone = nearestZone(state.x, state.z, selected);
-        if (
-          Math.hypot(state.x - zone.x, state.z - zone.z) <= 9 &&
-          Math.abs(state.speed) < 2
-        )
+        if (Math.hypot(state.x - zone.x, state.z - zone.z) <= 9 && Math.abs(state.speed) < 2)
           openZone(zone);
         return;
       }
-      if (e.code === "KeyP") {
+      if (e.code === 'KeyP') {
         if (!e.repeat) setPaused((p) => !p);
         return;
       }
@@ -271,44 +231,31 @@ export default function App() {
         pressed.current.add(e.code);
         sync();
       }
-      if (e.code === "KeyR") resetCar(7, 17);
+      if (e.code === 'KeyR') resetCar(7, 17);
     };
     const up = (e: KeyboardEvent) => {
       pressed.current.delete(e.code);
       sync();
     };
-    window.addEventListener("keydown", down);
-    window.addEventListener("keyup", up);
-    window.addEventListener("blur", clear);
-    document.addEventListener("visibilitychange", clear);
+    window.addEventListener('keydown', down);
+    window.addEventListener('keyup', up);
+    window.addEventListener('blur', clear);
+    document.addEventListener('visibilitychange', clear);
     return () => {
-      window.removeEventListener("keydown", down);
-      window.removeEventListener("keyup", up);
-      window.removeEventListener("blur", clear);
-      document.removeEventListener("visibilitychange", clear);
+      window.removeEventListener('keydown', down);
+      window.removeEventListener('keyup', up);
+      window.removeEventListener('blur', clear);
+      document.removeEventListener('visibilitychange', clear);
     };
-  }, [
-    mode,
-    detail,
-    hub,
-    paused,
-    clear,
-    sync,
-    controller,
-    openZone,
-    selected,
-    resetCar,
-  ]);
+  }, [mode, detail, hub, paused, clear, sync, controller, openZone, selected, resetCar]);
   const visit = (zone: Zone) => {
     clear();
     setSelected(zone);
-    if (mode === "world") {
-      resetCar(zone.id === "welcome" ? 7 : zone.x, zone.z + 6);
+    if (mode === 'world') {
+      resetCar(zone.id === 'welcome' ? 7 : zone.x, zone.z + 6);
       setDetail(false);
     } else
-      document
-        .getElementById(zone.id)
-        ?.scrollIntoView({ behavior: "instant", block: "start" });
+      document.getElementById(zone.id)?.scrollIntoView({ behavior: 'instant', block: 'start' });
   };
   const touch = (key: string, label: string) => (
     <button
@@ -334,11 +281,10 @@ export default function App() {
     </button>
   );
   const nearest = nearestZone(telemetry.x, telemetry.z, selected);
-  const nearby =
-    Math.hypot(telemetry.x - nearest.x, telemetry.z - nearest.z) <= 9;
+  const nearby = Math.hypot(telemetry.x - nearest.x, telemetry.z - nearest.z) <= 9;
   return (
     <main
-      className={`${mode === "world" ? "app world-mode" : "app portfolio-mode"}${night ? " night-theme" : ""}`}
+      className={`${mode === 'world' ? 'app world-mode' : 'app portfolio-mode'}${night ? ' night-theme' : ''}`}
     >
       <a href="#navigation" className="skip">
         Skip to navigation
@@ -377,7 +323,7 @@ export default function App() {
             aria-label="Night mode"
             onClick={() => setNight((v) => !v)}
           >
-            {night ? "☀ Day" : "☾ Night"}
+            {night ? '☀ Day' : '☾ Night'}
           </button>
           <span className="phase">
             EXPLORE <span>/</span> MAKE YOUR OWN ROUTE
@@ -387,19 +333,19 @@ export default function App() {
             onClick={() => {
               clear();
               setDetail(false);
-              setMode(mode === "world" ? "portfolio" : "world");
+              setMode(mode === 'world' ? 'portfolio' : 'world');
             }}
             disabled={failed}
           >
-            {mode === "world" ? "View portfolio" : "Explore 3D world"}{" "}
-            <span aria-hidden="true">{mode === "world" ? "▤" : "◇"}</span>
+            {mode === 'world' ? 'View portfolio' : 'Explore 3D world'}{' '}
+            <span aria-hidden="true">{mode === 'world' ? '▤' : '◇'}</span>
           </button>
         </div>
       </header>
       {worldVisited && (
         <div
           className="scene"
-          style={{ display: mode === "world" ? "block" : "none" }}
+          style={{ display: mode === 'world' ? 'block' : 'none' }}
           aria-label="Interactive low-poly technology city"
         >
           <SceneBoundary onFailure={fail}>
@@ -414,9 +360,7 @@ export default function App() {
                   setProjectId(id);
                 }}
                 simpleGraphics={simpleGraphics}
-                active={
-                  mode === "world" && !paused && !detail && !hub && !hidden
-                }
+                active={mode === 'world' && !paused && !detail && !hub && !hidden}
                 controller={controller}
                 input={input}
                 reducedMotion={motion}
@@ -428,7 +372,7 @@ export default function App() {
           </SceneBoundary>
         </div>
       )}
-      {mode === "world" ? (
+      {mode === 'world' ? (
         <>
           {!controller.state.ready && (
             <section className="world-loading" role="status">
@@ -438,7 +382,7 @@ export default function App() {
               <button
                 onClick={() => {
                   clear();
-                  setMode("portfolio");
+                  setMode('portfolio');
                 }}
               >
                 Read the portfolio now
@@ -456,17 +400,17 @@ export default function App() {
             <p>
               {portfolio.headline}
               <br />
-              Welcome to {portfolio.name ?? "MAYURVERSE"}’s world.
+              Welcome to {portfolio.name ?? 'MAYURVERSE'}’s world.
             </p>
             <div className="intro-note">
-              Personal portfolio ·{" "}
+              Personal portfolio ·{' '}
               {controller.state.ready
                 ? paused
-                  ? "Paused"
+                  ? 'Paused'
                   : controller.state.grounded
-                    ? "Wheels on ground"
-                    : "Airborne"
-                : "Loading physics…"}
+                    ? 'Wheels on ground'
+                    : 'Airborne'
+                : 'Loading physics…'}
             </div>
           </section>
           <aside className="location">
@@ -477,31 +421,30 @@ export default function App() {
               onClick={() => openZone(nearest)}
             >
               {!nearby
-                ? "Drive closer to explore"
+                ? 'Drive closer to explore'
                 : Math.abs(telemetry.speed) >= 2
-                  ? "Brake to explore"
-                  : "Explore this zone"}{" "}
+                  ? 'Brake to explore'
+                  : 'Explore this zone'}{' '}
               <kbd>E</kbd>
             </button>
             <p className="passport" aria-live="polite">
               {visited.length === 8
-                ? "All eight zones explored"
+                ? 'All eight zones explored'
                 : `${visited.length} / 8 zones explored`}
             </p>
           </aside>
           <aside className="sprint-panel" aria-label="Skyline sprint challenge">
             <strong>Skyline sprint</strong>
-            {sprint.status === "running" ? (
+            {sprint.status === 'running' ? (
               <>
                 <p>
-                  {sprint.next} / {checkpoints.length} gates ·{" "}
-                  {sprint.seconds.toFixed(1)}s{" "}
-                  {paused || detail || hidden ? "· Paused" : ""}
+                  {sprint.next} / {checkpoints.length} gates · {sprint.seconds.toFixed(1)}s{' '}
+                  {paused || detail || hidden ? '· Paused' : ''}
                 </p>
                 <button
                   onClick={() => {
                     clear();
-                    cancelSprint("Run ended. Try again whenever you like.");
+                    cancelSprint('Run ended. Try again whenever you like.');
                   }}
                 >
                   End run
@@ -510,14 +453,12 @@ export default function App() {
             ) : (
               <>
                 <p role="status">
-                  {sprint.status === "finished"
-                    ? "Finished in " + sprint.seconds.toFixed(1) + "s!"
-                    : sprint.status === "cancelled"
+                  {sprint.status === 'finished'
+                    ? 'Finished in ' + sprint.seconds.toFixed(1) + 's!'
+                    : sprint.status === 'cancelled'
                       ? sprint.reason
-                      : "Drive north through four gold gates."}
-                  {best !== null
-                    ? " Session best: " + best.toFixed(1) + "s"
-                    : ""}
+                      : 'Drive north through four gold gates.'}
+                  {best !== null ? ' Session best: ' + best.toFixed(1) + 's' : ''}
                 </p>
                 <button
                   disabled={!controller.state.ready}
@@ -528,7 +469,7 @@ export default function App() {
                     e.currentTarget.blur();
                   }}
                 >
-                  {sprint.status === "idle" ? "Start sprint" : "Race again"}
+                  {sprint.status === 'idle' ? 'Start sprint' : 'Race again'}
                 </button>
               </>
             )}
@@ -543,29 +484,12 @@ export default function App() {
               aria-label={`Vehicle position ${Math.round(telemetry.x)}, ${Math.round(telemetry.z)}`}
             >
               <circle cx="0" cy="0" r="78" fill="#d3e8a4" />
-              <rect
-                x="-29"
-                y="-29"
-                width="58"
-                height="58"
-                rx="2"
-                fill="#b9dc83"
-              />
+              <rect x="-29" y="-29" width="58" height="58" rx="2" fill="#b9dc83" />
               {[-21, -7, 7, 21].map((x) => (
-                <path
-                  key={x}
-                  d={`M ${x} -29 V29`}
-                  stroke="#7d9597"
-                  strokeWidth="4"
-                />
+                <path key={x} d={`M ${x} -29 V29`} stroke="#7d9597" strokeWidth="4" />
               ))}
               {[-18, -6, 6, 18].map((z) => (
-                <path
-                  key={z}
-                  d={`M -29 ${z} H29`}
-                  stroke="#7d9597"
-                  strokeWidth="4"
-                />
+                <path key={z} d={`M -29 ${z} H29`} stroke="#7d9597" strokeWidth="4" />
               ))}
               {zones.map((z) => (
                 <rect
@@ -579,20 +503,14 @@ export default function App() {
                   opacity=".65"
                 />
               ))}
-              {sprint.status === "running" &&
+              {sprint.status === 'running' &&
                 checkpoints.map((point, i) => (
                   <circle
                     key={i}
                     cx={point.x}
                     cy={point.z}
                     r="3"
-                    fill={
-                      i < sprint.next
-                        ? "#719b77"
-                        : i === sprint.next
-                          ? "#ffbb36"
-                          : "#fff"
-                    }
+                    fill={i < sprint.next ? '#719b77' : i === sprint.next ? '#ffbb36' : '#fff'}
                   />
                 ))}
               <circle
@@ -607,8 +525,7 @@ export default function App() {
             <div className="map-footer">
               <span>FREE EXPLORATION</span>
               <b>
-                {Math.round(Math.abs(telemetry.speed) * 3.6)}{" "}
-                <small>km/h</small>
+                {Math.round(Math.abs(telemetry.speed) * 3.6)} <small>km/h</small>
               </b>
             </div>
           </aside>
@@ -649,46 +566,41 @@ export default function App() {
                 e.currentTarget.blur();
               }}
             >
-              {paused ? "Resume" : "Pause"} <kbd>P</kbd>
+              {paused ? 'Resume' : 'Pause'} <kbd>P</kbd>
             </button>
-            <button
-              aria-pressed={simpleGraphics}
-              onClick={() => setSimpleGraphics((v) => !v)}
-            >
-              Graphics: {simpleGraphics ? "Light" : "Detailed"}
+            <button aria-pressed={simpleGraphics} onClick={() => setSimpleGraphics((v) => !v)}>
+              Graphics: {simpleGraphics ? 'Light' : 'Detailed'}
             </button>
             <button aria-pressed={motion} onClick={() => setMotion(!motion)}>
-              Camera smoothing {motion ? "off" : "on"}
+              Camera smoothing {motion ? 'off' : 'on'}
             </button>
           </div>
           <div
-            className={`touch-controls ${useStick ? "stick-mode" : "button-mode"}`}
+            className={`touch-controls ${useStick ? 'stick-mode' : 'button-mode'}`}
             aria-label="Touch driving controls"
           >
             {useStick ? (
               <DriveStick
-                disabled={
-                  paused || detail || hub || hidden || !controller.state.ready
-                }
+                disabled={paused || detail || hub || hidden || !controller.state.ready}
                 onChange={onStick}
               />
             ) : (
               <div>
-                {touch("KeyA", "Left")}
-                {touch("KeyD", "Right")}
-                {touch("KeyW", "Forward")}
-                {touch("KeyS", "Reverse")}
+                {touch('KeyA', 'Left')}
+                {touch('KeyD', 'Right')}
+                {touch('KeyW', 'Forward')}
+                {touch('KeyS', 'Reverse')}
               </div>
             )}
             <div className="touch-actions">
-              {touch("Space", "Brake")}
+              {touch('Space', 'Brake')}
               <button
                 onClick={() => {
                   clear();
                   setUseStick((v) => !v);
                 }}
               >
-                {useStick ? "Use buttons" : "Use joystick"}
+                {useStick ? 'Use buttons' : 'Use joystick'}
               </button>
             </div>
           </div>
@@ -700,7 +612,7 @@ export default function App() {
               onPortfolio={() => {
                 setDetail(false);
                 setPendingSection(selected.id);
-                setMode("portfolio");
+                setMode('portfolio');
               }}
               onRamps={() => {
                 clear();
@@ -716,12 +628,12 @@ export default function App() {
           failed={failed}
           onExplore={() => {
             clear();
-            setMode("world");
+            setMode('world');
           }}
           onRamps={() => {
             clear();
             setPaused(false);
-            setMode("world");
+            setMode('world');
             resetCar(0, -23);
           }}
         />
@@ -754,10 +666,10 @@ export default function App() {
           {zones.map((zone) => (
             <button
               key={zone.id}
-              aria-current={selected.id === zone.id ? "location" : undefined}
+              aria-current={selected.id === zone.id ? 'location' : undefined}
               onClick={(e) => {
                 visit(zone);
-                if (mode === "world") e.currentTarget.blur();
+                if (mode === 'world') e.currentTarget.blur();
               }}
             >
               <span style={{ background: zone.color }} />

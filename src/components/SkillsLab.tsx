@@ -1,37 +1,37 @@
-import { useState } from "react";
+import { useState } from 'react';
 const examples = [
   {
-    title: "Voice conversation",
+    title: 'Voice conversation',
     steps: [
-      "Microphone: capture PCM audio",
-      "WebSocket: stream to FastAPI",
-      "Whisper: transcribe speech",
-      "Model: stream response tokens",
-      "TTS: return speech sentence by sentence",
+      'Microphone: capture PCM audio',
+      'WebSocket: stream to FastAPI',
+      'Whisper: transcribe speech',
+      'Model: stream response tokens',
+      'TTS: return speech sentence by sentence',
     ],
-    note: "VoiFlow · From speech to response.",
+    note: 'VoiFlow · From speech to response.',
   },
   {
-    title: "Nearby carpool",
+    title: 'Nearby carpool',
     steps: [
-      "Client: submit route and destination",
-      "Spring Boot: validate request",
-      "PostGIS: query route corridor",
-      "Redis: cache frequently requested results",
-      "API: return matching rides",
+      'Client: submit route and destination',
+      'Spring Boot: validate request',
+      'PostGIS: query route corridor',
+      'Redis: cache frequently requested results',
+      'API: return matching rides',
     ],
-    note: "CarVio · From route to matching ride.",
+    note: 'CarVio · From route to matching ride.',
   },
   {
-    title: "Telecom pipeline",
+    title: 'Telecom pipeline',
     steps: [
-      "Generate synthetic call records",
-      "Kestra: orchestrate workflow",
-      "Python: validate and transform",
-      "PostgreSQL: store structured records",
-      "Charts: summarize call patterns",
+      'Generate synthetic call records',
+      'Kestra: orchestrate workflow',
+      'Python: validate and transform',
+      'PostgreSQL: store structured records',
+      'Charts: summarize call patterns',
     ],
-    note: "Telecom Analytics · From synthetic call records to insights.",
+    note: 'Telecom Analytics · From synthetic call records to insights.',
   },
 ];
 export function SkillsLab() {
@@ -65,7 +65,7 @@ export function SkillsLab() {
         ))}
       </ol>
       <button onClick={() => setStep((s) => (s + 1) % item.steps.length)}>
-        {step === item.steps.length - 1 ? "Restart walkthrough" : "Next step"}
+        {step === item.steps.length - 1 ? 'Restart walkthrough' : 'Next step'}
       </button>
       <p>{item.note}</p>
     </section>
